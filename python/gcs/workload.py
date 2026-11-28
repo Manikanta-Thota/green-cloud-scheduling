@@ -1,6 +1,6 @@
 """Seeded workload generator (proposal Section 3.3).
 
-Both families come from published datasets (protocol D15, D16); nothing is generated except the
+Both families come from published datasets; nothing is generated except the
 simulated data centre, the deadlines and the random choices:
 * independent tasks: windows of consecutive jobs from two cleaned Parallel Workloads Archive logs,
   HPC2N-2002-2.2-cln and NASA-iPSC-1993-3.1-cln (Feitelson et al., 2014), listed with SHA-256 in
@@ -11,8 +11,8 @@ simulated data centre, the deadlines and the random choices:
 * scientific workflows taken from published execution traces: real Pegasus runs of Montage,
   Epigenomics, Seismology and 1000Genome on the Chameleon testbed from the WfInstances repository of
   the WfCommons project (Coleman et al., 2022; LGPL v3.0). The 73 trace files, their commit and
-  SHA-256 are listed in data/wfinstances_manifest.csv and fetched by python/fetch_traces.py
-  (protocol D15). Tasks and dependencies are used unchanged; recorded runtimes become task lengths.
+  SHA-256 are listed in data/wfinstances_manifest.csv and fetched by python/fetch_traces.py.
+  Tasks and dependencies are used unchanged; recorded runtimes become task lengths.
 
 Infrastructure: VMs with heterogeneous MIPS packed onto hosts; host power figures come from the
 configured power profile; VM price grows super-linearly with speed so that cost depends on placement.

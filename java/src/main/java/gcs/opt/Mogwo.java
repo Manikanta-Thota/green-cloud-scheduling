@@ -4,7 +4,7 @@ import java.util.*;
 
 /**
  * Multi-objective grey wolf optimiser (Mirjalili et al., 2016) adapted to task-to-VM assignment as in
- * Khan et al. (2024): the "recent multi-objective baseline". Each wolf holds a continuous position in
+ * Khan and Rasool (2024): the "recent multi-objective baseline". Each wolf holds a continuous position in
  * [0, m) per task, decoded to a VM by truncation; the initial pack is random, or (fairness variant)
  * the shared heuristic seeding. Alpha, beta and delta leaders are drawn from a grid
  * archive by roulette favouring sparsely populated hypercubes; when the archive overflows, a member of

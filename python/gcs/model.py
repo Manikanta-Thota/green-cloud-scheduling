@@ -1,6 +1,6 @@
 """Problem model and objective evaluation (proposal Section 3.2): the reference oracle.
 
-Conventions (documented in docs/protocol.md):
+Conventions:
 * A VM runs one task at a time, non-preemptively. Every VM runs its tasks in the global execution
   order (arrival, rank, task index); rank is the task's depth in its workflow DAG (0 if independent).
 * start = max(arrival, latest finish of the task's predecessors, time the VM becomes free);
