@@ -105,5 +105,15 @@
       "median_energy_chg": -29.150383118043866,
       "p_scenario_medians": 2.6813131325564844e-15
     }
+  },
+  "imbalance_vs_search_reference": {
+    "scenarios": 81,
+    "imbalance_worse": 14,
+    "median_imbalance": 0.4673943372599886,
+    "median_ref_imbalance": 0.45619587553414775,
+    "median_imbalance_chg": 0.4595959447529552,
+    "share_instances_higher": 0.522633744855967,
+    "cliffs_delta": 0.04928212162780064,
+    "p_greater_all_instances": 0.0005190506551071417
   }
 }

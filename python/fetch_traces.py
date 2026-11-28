@@ -1,4 +1,4 @@
-"""Fetch and verify the published datasets behind every workload (protocol D15, D16).
+"""Fetch and verify the published datasets behind every workload.
 
 Workflow scenarios: WfInstances workflow traces. The traces are real Pegasus executions on the Chameleon testbed, published by the WfCommons project
 (Coleman et al., 2022) under the GNU LGPL v3.0. They are not redistributed with this repository: this

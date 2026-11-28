@@ -1,5 +1,4 @@
 # Frozen experiment definition (proposal Sections 3.1, 3.4, 3.5).
-# Change values here only through a documented protocol revision (docs/protocol.md, Section 6).
 experiment:
   name: hpeas-green-cloud-v1
   master_seed: 20261018        # all instance and algorithm seeds derive from this
@@ -9,8 +8,8 @@ experiment:
 algorithms:                    # proposal Section 3.1 comparison methods (order fixes algorithm seed indices)
   - fcfs
   - minmin
-  - ga                         # single global metaheuristic (D1)
-  - mogwo                      # recent multi-objective baseline, Khan et al. 2024 (D2)
+  - ga                         # single global metaheuristic
+  - mogwo                      # recent multi-objective baseline, Khan and Rasool 2024
   - hpeas
 ablations:                     # HPEAS with one component removed or simplified
   - hpeas_noseed               # no heuristic seeding
@@ -36,10 +35,10 @@ fixed_parameters:
   vm_price_exponent: 1.3       # price grows faster than speed, so cost depends on placement
   task_length_mean_mi: 50000
   deadline_slack_range: [3.0, 10.0]   # deadline = arrival + k * critical-path length / mean VM MIPS
-  trace_reference_mips: 1000   # published logs and traces: length (MI) = recorded runtime x this speed (D15, D16)
-  workflow_trace_min_runtime_s: 0.003 # runtimes recorded as 0 raised to the smallest recorded runtime (D15)
+  trace_reference_mips: 1000   # published logs and traces: length (MI) = recorded runtime x this speed
+  workflow_trace_min_runtime_s: 0.003 # runtimes recorded as 0 raised to the smallest recorded runtime
   joblog_window_quantiles: [0.3333333333, 0.6666666667]  # steady = windows with inter-arrival CV in the
-                               # lowest third of that log's windows, bursty = highest third (D16)
+                               # lowest third of that log's windows, bursty = highest third
   heterogeneity_mips_range:
     low: [900, 1100]
     medium: [500, 1500]
@@ -58,12 +57,12 @@ search:                        # frozen after tuning on tuning seeds (results/tu
   pop: 40                      # population / pack size
   archive: 100                 # external archive size
   pc: 0.9                      # crossover probability
-  pm: 1                        # expected number of genes mutated per child (v2.0 tuning, D16)
+  pm: 1                        # expected number of genes mutated per child (v2.0 tuning)
   stagnation: 1                # generations without energy progress before local search (adaptive)
   ls_members: 3                # archive members improved per local-search phase
-  ls_steps: 20                 # moves per member (v2.0 tuning, D16)
+  ls_steps: 20                 # moves per member (v2.0 tuning)
   static_period: 5             # generations between local-search phases (static ablation)
-  ga_pm: 1                     # GA tuned separately (results/tuning/tuning_ga.csv; v2.0, D16)
+  ga_pm: 1                     # GA tuned separately (results/tuning/tuning_ga.csv; v2.0)
   ga_pc: 0.6
 
 decision_rules:                # proposal Section 3.5

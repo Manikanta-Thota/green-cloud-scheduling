@@ -5,7 +5,9 @@ Every algorithm's deployed schedule is compared, instance by instance, with the 
 percentage points (SLA). "Accepted" means inside the tolerance envelope: makespan +5%, cost +5%,
 SLA +1 pp. Statistics: Friedman across algorithms, Holm-corrected Wilcoxon signed-rank against HPEAS,
 Cliff's delta, bootstrap 95% CIs of medians. The H0/H1 decision of Section 3.5 is made per scenario
-against the lowest-energy non-energy-aware or single-metaheuristic baseline (hypothesis_tests.csv).
+against the lowest-energy non-energy-aware or single-metaheuristic baseline (hypothesis_tests.csv); utilisation
+imbalance, which the envelope does not cover, is also tested against the search reference
+(imbalance_search_reference.csv).
 
     python -m gcs.analysis --main ../results/main --out ../results/analysis --figures ../results/figures
     python -m gcs.analysis --main ../results/main --out ../results/analysis --hypothesis-only
@@ -175,6 +177,35 @@ def hypothesis_tests(d: pd.DataFrame, rules: dict, candidate: str = "hpeas",
     return t, summary
 
 
+def imbalance_vs_search_reference(d: pd.DataFrame, rules: dict, candidate: str = "hpeas"):
+    """Utilisation imbalance of the deployed schedule against the search reference.
+
+    The tolerance envelope covers makespan, cost and SLA only, so imbalance is tested separately against the
+    same reference: per scenario, a one-sided Wilcoxon signed-rank test (imbalance higher) on the 30 paired
+    replicates, Holm-corrected over the 81 scenarios, plus one test over all instances.
+    """
+    alpha = rules["alpha"]
+    h = d[d.algorithm == candidate]
+    rows = []
+    for sid, g in h.groupby("scenario_id"):
+        rows.append({**g.iloc[0][["scenario_id", "tasks", "vms", "heterogeneity", "arrival"]].to_dict(),
+                     "median_imbalance": float(g.imbalance.median()),
+                     "median_ref_imbalance": float(g.ref_imbalance.median()),
+                     "median_imbalance_chg": float((100 * (g.imbalance / g.ref_imbalance - 1)).median()),
+                     "cliffs_delta": cliffs_delta(g.imbalance.values, g.ref_imbalance.values),
+                     "p_greater": _wilcoxon(g.imbalance, g.ref_imbalance, "greater")})
+    t = pd.DataFrame(rows)
+    t["p_holm"] = holm_adjust(t.p_greater.values)
+    t["imbalance_worse"] = t.p_holm < alpha
+    summary = {"scenarios": int(len(t)), "imbalance_worse": int(t.imbalance_worse.sum()),
+               "median_imbalance": float(h.imbalance.median()), "median_ref_imbalance": float(h.ref_imbalance.median()),
+               "median_imbalance_chg": float((100 * (h.imbalance / h.ref_imbalance - 1)).median()),
+               "share_instances_higher": float((h.imbalance > h.ref_imbalance).mean()),
+               "cliffs_delta": cliffs_delta(h.imbalance.values, h.ref_imbalance.values),
+               "p_greater_all_instances": _wilcoxon(h.imbalance, h.ref_imbalance, "greater")}
+    return t, summary
+
+
 def magnitude(delta: float) -> str:
     a = abs(delta)   # Romano et al. (2006) thresholds
     return "negligible" if a < 0.147 else "small" if a < 0.33 else "medium" if a < 0.474 else "large"
@@ -315,18 +346,22 @@ def main(argv=None):
     d = deployed(runs)
     ht, hs = hypothesis_tests(d, cfg["decision_rules"])
     ht.to_csv(os.path.join(a.out, "hypothesis_tests.csv"), index=False)
+    it, isum = imbalance_vs_search_reference(d, cfg["decision_rules"])
+    it.to_csv(os.path.join(a.out, "imbalance_search_reference.csv"), index=False)
     if a.hypothesis_only:
         path = os.path.join(a.out, "summary.json")
         res = json.load(open(path)) if os.path.exists(path) else {}
         res["hypothesis"] = hs
+        res["imbalance_vs_search_reference"] = isum
         with open(path, "w") as f:
             json.dump(res, f, indent=2, default=float)
-        print(json.dumps(hs, indent=1, default=float))
+        print(json.dumps({"hypothesis": hs, "imbalance_vs_search_reference": isum}, indent=1, default=float))
         return
     os.makedirs(a.figures, exist_ok=True)
     trace = load(a.main, "trace")
     d.to_csv(os.path.join(a.out, "deployed.csv"), index=False)
-    res = {"instances": int(d[INSTANCE].drop_duplicates().shape[0]), "hypothesis": hs}
+    res = {"instances": int(d[INSTANCE].drop_duplicates().shape[0]), "hypothesis": hs,
+           "imbalance_vs_search_reference": isum}
 
     tables = {"main": summary_table(d, MAIN), "ablation": summary_table(d, ABLATION),
               "fairness": summary_table(d, FAIRNESS), "knee": summary_table(deployed(runs, "knee"), ["mogwo", "hpeas"] + ABLATION[1:])}

@@ -2,7 +2,7 @@
 
 Practicum project: a Hybrid Pareto Energy-Aware Scheduler (HPEAS) compared against FCFS, Min-Min,
 a single-objective genetic algorithm and a multi-objective grey wolf optimiser (MOGWO) under one
-reproducible protocol (`docs/protocol.md`).
+reproducible protocol.
 
 ## Quick start
 
@@ -48,7 +48,6 @@ java -cp "..\java\out-sim;..\java\lib\*" gcs.sim.CloudSimValidation ..\testdata\
 | Path | Purpose |
 |---|---|
 | `config/experiment.yaml` | Frozen experiment definition: factors, seeds, power profiles, search settings, tolerances. |
-| `docs/protocol.md` | The proposal turned into exact rules; decisions log. |
 | `python/gcs/model.py` | Reference oracle: objective evaluation with event-by-event energy integration. |
 | `python/gcs/workload.py`, `scenarios.py` | Seeded workloads (steady and bursty: windows of published Parallel Workloads Archive job logs; workflows: published WfInstances traces); 81-scenario matrix; common random numbers. |
 | `python/fetch_traces.py`, `data/wfinstances_manifest.csv` | Downloads the 73 WfInstances workflow traces (pinned commit, LGPL v3.0, not redistributed) and verifies them against the committed SHA-256 manifest; also verifies the two job logs listed in `data/joblogs_manifest.csv`, which must be downloaded by hand in a browser (the archive blocks scripted downloads). Run once before any experiment. |
@@ -65,7 +64,7 @@ java -cp "..\java\out-sim;..\java\lib\*" gcs.sim.CloudSimValidation ..\testdata\
 
 ## Reproducibility
 
-Every instance and algorithm seed derives from `master_seed` in the config (`docs/protocol.md` §2).
+Every instance and algorithm seed derives from `master_seed` in the config.
 Results are written per scenario (`results/main/sNN_runs.csv`, `sNN_trace.csv`, and every selected
 schedule in `sNN_schedules.csv.gz`); rerunning skips finished scenarios, and `run_log.csv` records every
 attempt with the hash of the run configuration saved in `config_<hash>.json`. Scenarios, instances and
