@@ -368,11 +368,14 @@ def main(argv=None):
     for name, t in tables.items():
         t.to_csv(os.path.join(a.out, f"table_{name}.csv"), index=False)
 
-    # omnibus and pairwise tests on energy change and HV, main comparison
-    w = paired(d, "energy_chg", MAIN)
-    res["friedman_energy"] = dict(zip(["chi2", "p"], friedman({k: w[k].values for k in MAIN})))
-    w = paired(d, "hv", MAIN)
-    res["friedman_hv"] = dict(zip(["chi2", "p"], friedman({k: w[k].values for k in MAIN})))
+    # omnibus and pairwise tests on energy change and HV, main comparison; Friedman blocks are the 2,430
+    # instances, and again the 81 scenario medians as a check that pooling replicates does not drive the result
+    fkeys = ["chi2", "p", "df", "n", "kendalls_w"]
+    for m in ("energy_chg", "hv"):
+        w = paired(d, m, MAIN)
+        res[f"friedman_{m.split('_')[0]}"] = dict(zip(fkeys, friedman({k: w[k].values for k in MAIN})))
+        w = d[d.algorithm.isin(MAIN)].groupby(["scenario_id", "algorithm"])[m].median().unstack()[MAIN]
+        res[f"friedman_{m.split('_')[0]}_scenarios"] = dict(zip(fkeys, friedman({k: w[k].values for k in MAIN})))
     pw = pd.concat([tests_vs(d, m, "hpeas", [x for x in MAIN if x != "hpeas"]) for m in ("energy_chg", "makespan_chg", "hv")]
                    + [tests_vs(d, m, "hpeas", ABLATION[1:] + FAIRNESS[1:]) for m in ("energy_chg", "hv")])
     pw["effect"] = pw.cliffs_delta.map(magnitude)
@@ -381,6 +384,7 @@ def main(argv=None):
     # HPEAS headline: median energy change with bootstrap CI, acceptance, per-scenario significance
     h = d[d.algorithm == "hpeas"]
     res["hpeas_energy_median"] = float(h.energy_chg.median())
+    res["hpeas_energy_mean"] = float(h.energy_chg.mean())  # reported savings are medians; the mean is for reference
     res["hpeas_energy_ci"] = bootstrap_ci(h.energy_chg.values, resamples=cfg["decision_rules"]["bootstrap_resamples"])
     res["hpeas_within_tolerance"] = float(h.accepted.mean())
     res["hpeas_accepted_saving"] = float(h.saving_accepted.mean())

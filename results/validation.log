@@ -34,4 +34,22 @@
 {'tasks': 2000, 'vms': 100, 'heterogeneity': 'medium', 'arrival': 'bursty', 'scenario_id': 49} agree
 {'tasks': 2000, 'vms': 100, 'heterogeneity': 'high', 'arrival': 'steady', 'scenario_id': 51} agree
 {'tasks': 2000, 'vms': 100, 'heterogeneity': 'high', 'arrival': 'bursty', 'scenario_id': 52} agree
-108 comparisons written to C:\Users\LAMBORGHINI\Desktop\Green Cloud Computing\green-cloud-scheduling\green-cloud-scheduling\results\validation\cloudsim.csv
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'low', 'arrival': 'steady', 'scenario_id': 54} agree
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'low', 'arrival': 'bursty', 'scenario_id': 55} agree
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'medium', 'arrival': 'steady', 'scenario_id': 57} agree
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'medium', 'arrival': 'bursty', 'scenario_id': 58} agree
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'high', 'arrival': 'steady', 'scenario_id': 60} agree
+{'tasks': 5000, 'vms': 20, 'heterogeneity': 'high', 'arrival': 'bursty', 'scenario_id': 61} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'low', 'arrival': 'steady', 'scenario_id': 63} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'low', 'arrival': 'bursty', 'scenario_id': 64} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'medium', 'arrival': 'steady', 'scenario_id': 66} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'medium', 'arrival': 'bursty', 'scenario_id': 67} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'high', 'arrival': 'steady', 'scenario_id': 69} agree
+{'tasks': 5000, 'vms': 50, 'heterogeneity': 'high', 'arrival': 'bursty', 'scenario_id': 70} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'low', 'arrival': 'steady', 'scenario_id': 72} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'low', 'arrival': 'bursty', 'scenario_id': 73} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'medium', 'arrival': 'steady', 'scenario_id': 75} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'medium', 'arrival': 'bursty', 'scenario_id': 76} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'high', 'arrival': 'steady', 'scenario_id': 78} agree
+{'tasks': 5000, 'vms': 100, 'heterogeneity': 'high', 'arrival': 'bursty', 'scenario_id': 79} agree
+162 comparisons written to ../results/validation/cloudsim.csv

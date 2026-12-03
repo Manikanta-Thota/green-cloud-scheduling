@@ -31,7 +31,7 @@ java -cp java\out gcs.opt.OptSelfCheck testdata\parity_workflow_case.txt
 ```
 From `python\`:
 ```powershell
-..\.venv\Scripts\python.exe -m unittest discover -s tests          # 31 tests, last line OK
+..\.venv\Scripts\python.exe -m unittest discover -s tests          # 32 tests, last line OK
 ..\.venv\Scripts\python.exe fetch_traces.py                        # once, before any experiment
 ..\.venv\Scripts\python.exe demo.py                                # FCFS, Min-Min, HPEAS on one scenario (~40 s)
 ..\.venv\Scripts\python.exe -m gcs.experiment --out ..\results\main
@@ -54,8 +54,8 @@ java -cp "..\java\out-sim;..\java\lib\*" gcs.sim.CloudSimValidation ..\testdata\
 | `python/gcs/baselines.py` | FCFS and Min-Min (precedence-aware), used for parity tests. |
 | `python/gcs/experiment.py` | Orchestration with checkpointing, retry and run log; calls the Java runner. |
 | `python/gcs/tune.py`, `sensitivity.py` | Tuning grid; sensitivity, tolerance and power-curve experiments. |
-| `python/gcs/analysis.py`, `stats.py`, `pareto.py` | Statistics (Friedman, Holm-Wilcoxon, Cliff's delta, bootstrap), the H0/H1 decision of the protocol (`hypothesis_tests.csv`) and figures. |
-| `python/gcs/validate_cloudsim.py` | CloudSim Plus replay of baseline schedules. |
+| `python/gcs/analysis.py`, `stats.py`, `pareto.py` | Statistics (Friedman with df and Kendall's W, Holm-Wilcoxon, Cliff's delta, bootstrap), the H0/H1 decision of the protocol (`hypothesis_tests.csv`) and figures. |
+| `python/gcs/validate_cloudsim.py` | CloudSim Plus replay of the FCFS, Min-Min and energy-greedy schedules of every independent-task scenario (54 scenarios, 162 replays; workflows need precedence, which CloudSim Plus lacks). |
 | `java/src/main/java/gcs/core/` | Instance, fast evaluator, FCFS, Min-Min, energy-greedy, case-file reader, `SelfCheck`. |
 | `java/src/main/java/gcs/opt/` | GA, MOGWO, HPEAS (+ ablations), archive, indicators, `RunExperiment`, `OptSelfCheck`. |
 | `java/src/main/java/gcs/sim/` | CloudSim Plus validation layer (needs `java/lib`, see `make cloudsim-lib`). |

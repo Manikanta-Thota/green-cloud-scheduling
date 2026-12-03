@@ -6,9 +6,11 @@ from scipy import stats
 
 
 def friedman(samples: dict[str, np.ndarray]):
-    """samples: algorithm -> metric values, aligned by scenario/replicate. Returns (statistic, p)."""
+    """samples: algorithm -> metric values, aligned by scenario/replicate.
+    Returns (statistic, p, df, n, Kendall's W): df = k - 1 for k algorithms, n blocks, W = chi2 / (n (k - 1))."""
     res = stats.friedmanchisquare(*samples.values())
-    return float(res.statistic), float(res.pvalue)
+    k, n = len(samples), len(next(iter(samples.values())))
+    return float(res.statistic), float(res.pvalue), k - 1, n, float(res.statistic) / (n * (k - 1))
 
 
 def holm_adjust(pvals) -> np.ndarray:

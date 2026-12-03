@@ -1,7 +1,7 @@
 """Replay baseline schedules in CloudSim Plus and compare with the evaluator (proposal Section 3.4).
 
 Needs the CloudSim Plus jars in java/lib (see `make cloudsim-lib`). Covers one replicate of every
-independent-task scenario with 500 or 2000 tasks; CloudSim Plus has no native precedence support,
+independent-task scenario (all sizes); CloudSim Plus has no native precedence support,
 so workflow scenarios are validated only through the Python/Java parity cases.
 
     python -m gcs.validate_cloudsim --out ../results/validation/cloudsim.csv
@@ -36,7 +36,7 @@ def main(argv=None):
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         for sc in scenario_matrix(cfg):
-            if sc["arrival"] == "workflow" or sc["tasks"] > 2000:
+            if sc["arrival"] == "workflow":
                 continue
             path = os.path.join(tmp, f"s{sc['scenario_id']}.txt")
             write_case(path, generate(cfg, sc, instance_seed(cfg, sc["scenario_id"], 0)))

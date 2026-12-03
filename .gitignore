@@ -11,6 +11,7 @@ java/lib/
 results/**/.lock
 results/**/*.part
 results/analysis_dry/
+results/rerun/
 results/analysis/deployed.csv
 
 # Published WfInstances traces: fetched by python/fetch_traces.py, not redistributed

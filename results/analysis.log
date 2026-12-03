@@ -60,15 +60,74 @@ HPEAS vs HPEAS − local search           hv            -0.0073            44.93
        HPEAS vs Energy-greedy           hv             0.3232            99.6708        0.9897    0.0     0.0      large
 {
  "instances": 2430,
+ "hypothesis": {
+  "primary": {
+   "scenarios": 81,
+   "h1_supported": 25,
+   "energy_reduced": 78,
+   "within_tolerance": 32,
+   "imbalance_worse": 22,
+   "reference_counts": {
+    "fcfs": 52,
+    "minmin": 17,
+    "ga": 12
+   },
+   "median_energy_chg": -7.2051728239901465,
+   "p_scenario_medians": 2.6813131325564844e-15
+  },
+  "secondary": {
+   "scenarios": 81,
+   "h1_supported": 65,
+   "energy_reduced": 81,
+   "within_tolerance": 65,
+   "imbalance_worse": 0,
+   "reference_counts": {
+    "mogwo": 81
+   },
+   "median_energy_chg": -29.150383118043866,
+   "p_scenario_medians": 2.6813131325564844e-15
+  }
+ },
+ "imbalance_vs_search_reference": {
+  "scenarios": 81,
+  "imbalance_worse": 14,
+  "median_imbalance": 0.4673943372599886,
+  "median_ref_imbalance": 0.45619587553414775,
+  "median_imbalance_chg": 0.4595959447529552,
+  "share_instances_higher": 0.522633744855967,
+  "cliffs_delta": 0.04928212162780064,
+  "p_greater_all_instances": 0.0005190506551071417
+ },
  "friedman_energy": {
   "chi2": 6789.370205761319,
-  "p": 0.0
+  "p": 0.0,
+  "df": 4,
+  "n": 2430,
+  "kendalls_w": 0.6984948771359382
+ },
+ "friedman_energy_scenarios": {
+  "chi2": 267.6809968847351,
+  "p": 1.0083943891501171e-56,
+  "df": 4,
+  "n": 81,
+  "kendalls_w": 0.8261759163109109
  },
  "friedman_hv": {
   "chi2": 6331.0067238581105,
-  "p": 0.0
+  "p": 0.0,
+  "df": 4,
+  "n": 2430,
+  "kendalls_w": 0.6513381403146205
+ },
+ "friedman_hv_scenarios": {
+  "chi2": 248.72704559650214,
+  "p": 1.2239945562181624e-52,
+  "df": 4,
+  "n": 81,
+  "kendalls_w": 0.7676760666558708
  },
  "hpeas_energy_median": -8.134177018453126,
+ "hpeas_energy_mean": -11.403948341707563,
  "hpeas_energy_ci": [
   -8.572913319400843,
   -7.627922075403759
