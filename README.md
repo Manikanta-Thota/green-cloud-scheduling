@@ -19,6 +19,19 @@ make analysis         # tables, statistics, H0/H1 decision and figures
 
 Without `make`, run the module commands shown in the `Makefile` from the `python/` directory.
 
+### Input data (once, before the demo or any experiment)
+
+The traces are not in the repository (licensing), so a fresh clone cannot run until they are fetched:
+
+1. **Two job logs, by hand:** open these links in a browser and save the files unchanged into
+   `data/joblogs/` (the archive blocks scripted downloads):
+   - https://www.cs.huji.ac.il/labs/parallel/workload/l_hpc2n/HPC2N-2002-2.2-cln.swf.gz
+   - https://www.cs.huji.ac.il/labs/parallel/workload/l_nasa_ipsc/NASA-iPSC-1993-3.1-cln.swf.gz
+2. **Workflow traces and check:** from `python/`, run `python fetch_traces.py`. It downloads the
+   73 WfInstances traces and verifies all files against the SHA-256 manifests in `data/`.
+
+Without the job logs, every steady and bursty scenario fails, including the default demo (scenario 4).
+
 ### Windows (PowerShell, no `make`)
 
 From the repository root:
@@ -32,7 +45,7 @@ java -cp java\out gcs.opt.OptSelfCheck testdata\parity_workflow_case.txt
 From `python\`:
 ```powershell
 ..\.venv\Scripts\python.exe -m unittest discover -s tests          # 32 tests, last line OK
-..\.venv\Scripts\python.exe fetch_traces.py                        # once, before any experiment
+..\.venv\Scripts\python.exe fetch_traces.py                        # once, after saving the two job logs (see Input data)
 ..\.venv\Scripts\python.exe demo.py                                # FCFS, Min-Min, HPEAS on one scenario (~40 s)
 ..\.venv\Scripts\python.exe -m gcs.experiment --out ..\results\main
 ..\.venv\Scripts\python.exe -m gcs.analysis --main ..\results\main --out ..\results\analysis --figures ..\results\figures --front ..\results\fronts\fronts --front-stem s76_r00
